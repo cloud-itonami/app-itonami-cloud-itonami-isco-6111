@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6111
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.fieldcropgrowingisco6111.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6111")
+  (:iri-base "https://itonami.cloud/ns/field-crop-growing-isco-6111#")
+
+  (class :field-crop-growing-isco-6111/FieldParcel
+    (:extends [:kotoba/Resource])
+    (:implements [:field-crop-growing-isco-6111/DomainGovernedArtifact])
+    (:primary-key :field-crop-growing-isco-6111/entityId)
+    (:required [:field-crop-growing-isco-6111/entityId :field-crop-growing-isco-6111/parcelCode :field-crop-growing-isco-6111/areaHectares :field-crop-growing-isco-6111/soilType :field-crop-growing-isco-6111/lastSurveyTimestamp :field-crop-growing-isco-6111/irrigationEnabled])
+    (:invariant "The governor must never dispatch hardware directly; all high and safety-critical actions require explicit human sign-off before execution.")
+    (:meaning "governor"))
+
+  (class :field-crop-growing-isco-6111/CropCycle
+    (:extends [:kotoba/Resource])
+    (:implements [:field-crop-growing-isco-6111/DomainGovernedArtifact])
+    (:primary-key :field-crop-growing-isco-6111/entityId)
+    (:required [:field-crop-growing-isco-6111/entityId :field-crop-growing-isco-6111/cycleCode :field-crop-growing-isco-6111/cropVariety :field-crop-growing-isco-6111/plantingDate :field-crop-growing-isco-6111/expectedHarvestDate :field-crop-growing-isco-6111/actualHarvestDate :field-crop-growing-isco-6111/yieldEstimateTonnes])
+    (:invariant "The actor may propose actions but cannot unilaterally execute them; proposals are always routed through the FieldParcelGovernor for gating d")
+    (:meaning "actor"))
+
+  (class :field-crop-growing-isco-6111/SoilSensorReading
+    (:extends [:kotoba/Resource])
+    (:implements [:field-crop-growing-isco-6111/DomainGovernedArtifact])
+    (:primary-key :field-crop-growing-isco-6111/entityId)
+    (:required [:field-crop-growing-isco-6111/entityId :field-crop-growing-isco-6111/readingId :field-crop-growing-isco-6111/sensorType :field-crop-growing-isco-6111/measuredValue :field-crop-growing-isco-6111/unitOfMeasure :field-crop-growing-isco-6111/capturedAt :field-crop-growing-isco-6111/robotId])
+    (:invariant "Each SoilSensorReading must be timestamped and attributable to a specific robot; readings without valid provenance are rejected.")
+    (:meaning "sensor-aggregator"))
+
+  (class :field-crop-growing-isco-6111/GrowingAction
+    (:extends [:kotoba/Resource])
+    (:implements [:field-crop-growing-isco-6111/DomainGovernedArtifact])
+    (:primary-key :field-crop-growing-isco-6111/entityId)
+    (:required [:field-crop-growing-isco-6111/entityId :field-crop-growing-isco-6111/actionCode :field-crop-growing-isco-6111/actionType :field-crop-growing-isco-6111/riskLevel :field-crop-growing-isco-6111/governorDecision :field-crop-growing-isco-6111/proposedAt :field-crop-growing-isco-6111/executedAt])
+    (:invariant "Every InputRecord must carry a complianceFlag; inputs applied without compliance verification trigger a governor review before the next cycl")
+    (:meaning "audit-ledger"))
+
+  (class :field-crop-growing-isco-6111/InputRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:field-crop-growing-isco-6111/DomainGovernedArtifact])
+    (:primary-key :field-crop-growing-isco-6111/entityId)
+    (:required [:field-crop-growing-isco-6111/entityId :field-crop-growing-isco-6111/inputCode :field-crop-growing-isco-6111/inputName :field-crop-growing-isco-6111/quantityKg :field-crop-growing-isco-6111/costPerKg :field-crop-growing-isco-6111/appliedAt :field-crop-growing-isco-6111/complianceFlag])
+    (:invariant "A HarvestLot cannot be recorded with a qualityGrade of C unless an explicit exception is logged with justification.")
+    (:meaning "quality-gate"))
+
+  (class :field-crop-growing-isco-6111/HarvestLot
+    (:extends [:kotoba/Resource])
+    (:implements [:field-crop-growing-isco-6111/DomainGovernedArtifact])
+    (:primary-key :field-crop-growing-isco-6111/entityId)
+    (:required [:field-crop-growing-isco-6111/entityId :field-crop-growing-isco-6111/lotCode :field-crop-growing-isco-6111/totalWeightKg :field-crop-growing-isco-6111/qualityGrade :field-crop-growing-isco-6111/harvestedAt :field-crop-growing-isco-6111/storageLocation])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A batch of harvested produce from a crop cycle, tracked for quality, volume, and distribution."))
+
+  (relation :field-crop-growing-isco-6111/parcelContainsCycle
+    (:from :field-crop-growing-isco-6111/FieldParcel)
+    (:to :field-crop-growing-isco-6111/CropCycle)
+    (:foreign-key :field-crop-growing-isco-6111/entityId))
+
+  (relation :field-crop-growing-isco-6111/cycleGeneratesReading
+    (:from :field-crop-growing-isco-6111/CropCycle)
+    (:to :field-crop-growing-isco-6111/SoilSensorReading)
+    (:foreign-key :field-crop-growing-isco-6111/entityId))
+
+  (relation :field-crop-growing-isco-6111/cycleUsesInput
+    (:from :field-crop-growing-isco-6111/CropCycle)
+    (:to :field-crop-growing-isco-6111/InputRecord)
+    (:foreign-key :field-crop-growing-isco-6111/entityId))
+
+  (relation :field-crop-growing-isco-6111/cycleProducesLot
+    (:from :field-crop-growing-isco-6111/CropCycle)
+    (:to :field-crop-growing-isco-6111/HarvestLot)
+    (:foreign-key :field-crop-growing-isco-6111/entityId))
+
+  (relation :field-crop-growing-isco-6111/parcelGovernsAction
+    (:from :field-crop-growing-isco-6111/FieldParcel)
+    (:to :field-crop-growing-isco-6111/GrowingAction)
+    (:foreign-key :field-crop-growing-isco-6111/entityId))
+
+  (action :field-crop-growing-isco-6111/register-field-parcel
+    (:target :field-crop-growing-isco-6111/FieldParcel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new field parcel with soil survey data and boundary information."))
+
+  (action :field-crop-growing-isco-6111/initiate-crop-cycle
+    (:target :field-crop-growing-isco-6111/CropCycle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Start a new crop cycle for a specified variety within a field parcel."))
+
+  (action :field-crop-growing-isco-6111/approve-high-risk-action
+    (:target :field-crop-growing-isco-6111/GrowingAction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human sign-off for a high or safety-critical growing action proposed by the actor."))
+
+  (action :field-crop-growing-isco-6111/record-harvest-lot
+    (:target :field-crop-growing-isco-6111/HarvestLot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a completed harvest lot with weight, quality grade, and storage details."))
+
+  (action :field-crop-growing-isco-6111/flag-input-compliance
+    (:target :field-crop-growing-isco-6111/InputRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an agricultural input record as compliant or non-compliant with regulations."))
+
+)
