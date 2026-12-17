@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CropCycle } from './CropCycle.js';
-import type { GrowingAction } from './GrowingAction.js';
+import type { Isco6111SchemeEntry } from './Isco6111SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FieldParcel {
+export namespace Isco6111Receipt {
   export type PropertyKeys =
-    | 'areaHectares'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'irrigationEnabled'
-    | 'lastSurveyTimestamp'
-    | 'parcelCode'
-    | 'soilType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly cropCycles: CropCycle.ObjectSet;
-    readonly growingActions: GrowingAction.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6111SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaHectares'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaHectares: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace FieldParcel {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace FieldParcel {
     /**
      *   property status: active
      *
-     *   display name: 'IrrigationEnabled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly irrigationEnabled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSurveyTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly lastSurveyTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ParcelCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly parcelCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoilType'
+     *   display name: 'RootCid'
      */
-    readonly soilType: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace FieldParcel {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FieldParcel, FieldParcel.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6111Receipt, Isco6111Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldParcel.Props = keyof FieldParcel.Props,
-  > = $Osdk.Instance<FieldParcel, OPTIONS, K>;
+    K extends keyof Isco6111Receipt.Props = keyof Isco6111Receipt.Props,
+  > = $Osdk.Instance<Isco6111Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FieldParcel.Props = keyof FieldParcel.Props,
+    K extends keyof Isco6111Receipt.Props = keyof Isco6111Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FieldParcel extends $ObjectTypeDefinition {
+export interface Isco6111Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FieldParcel';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6111Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FieldParcel.ObjectSet;
-    props: FieldParcel.Props;
-    linksType: FieldParcel.Links;
-    strictProps: FieldParcel.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FieldParcel';
-    description: 'A physical field or plot managed by the grower, containing soil data, crop assignments, and boundary coordinates.';
-    displayName: 'Field Parcel';
+    objectSet: Isco6111Receipt.ObjectSet;
+    props: Isco6111Receipt.Props;
+    linksType: Isco6111Receipt.Links;
+    strictProps: Isco6111Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6111Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6111.';
+    displayName: 'ISCO-6111 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface FieldParcel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cropCycles: $ObjectMetadata.Link<CropCycle, true>;
-      growingActions: $ObjectMetadata.Link<GrowingAction, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco6111SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaHectares'
+       *   display name: 'CanonicalTargetId'
        */
-      areaHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface FieldParcel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface FieldParcel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IrrigationEnabled'
+       *   display name: 'OntologyVerificationState'
        */
-      irrigationEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSurveyTimestamp'
+       *   display name: 'ReceiptId'
        */
-      lastSurveyTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParcelCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      parcelCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoilType'
+       *   display name: 'RootCid'
        */
-      soilType: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface FieldParcel extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FieldParcel';
+    rid: 'ri.Isco6111Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FieldParcel = {
+export const Isco6111Receipt = {
   type: 'object',
-  apiName: 'FieldParcel',
+  apiName: 'Isco6111Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FieldParcel',
+    rid: 'ri.Isco6111Receipt',
   },
-} satisfies FieldParcel & { internalDoNotUseMetadata: { rid: string } } as FieldParcel;
+} satisfies Isco6111Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6111Receipt;
