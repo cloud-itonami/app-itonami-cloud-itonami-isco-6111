@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CropCycle } from './CropCycle.js';
+import type { Isco6111ConceptNode } from './Isco6111ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HarvestLot {
+export namespace Isco6111CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'harvestedAt'
-    | 'lotCode'
-    | 'qualityGrade'
-    | 'storageLocation'
-    | 'totalWeightKg'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cycle: $SingleLinkAccessor<CropCycle>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6111ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace HarvestLot {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace HarvestLot {
     /**
      *   property status: active
      *
-     *   display name: 'HarvestedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly harvestedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lotCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualityGrade'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly qualityGrade: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StorageLocation'
+     *   display name: 'TargetConceptCode'
      */
-    readonly storageLocation: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalWeightKg'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly totalWeightKg: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace HarvestLot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HarvestLot, HarvestLot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6111CrosswalkEdge, Isco6111CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestLot.Props = keyof HarvestLot.Props,
-  > = $Osdk.Instance<HarvestLot, OPTIONS, K>;
+    K extends keyof Isco6111CrosswalkEdge.Props = keyof Isco6111CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6111CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestLot.Props = keyof HarvestLot.Props,
+    K extends keyof Isco6111CrosswalkEdge.Props = keyof Isco6111CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HarvestLot extends $ObjectTypeDefinition {
+export interface Isco6111CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HarvestLot';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6111CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HarvestLot.ObjectSet;
-    props: HarvestLot.Props;
-    linksType: HarvestLot.Links;
-    strictProps: HarvestLot.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HarvestLot';
-    description: 'A batch of harvested produce from a crop cycle, tracked for quality, volume, and distribution.';
-    displayName: 'Harvest Lot';
+    objectSet: Isco6111CrosswalkEdge.ObjectSet;
+    props: Isco6111CrosswalkEdge.Props;
+    linksType: Isco6111CrosswalkEdge.Links;
+    strictProps: Isco6111CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6111CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6111 concepts to external registries.';
+    displayName: 'ISCO-6111 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface HarvestLot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cycle: $ObjectMetadata.Link<CropCycle, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco6111ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface HarvestLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface HarvestLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HarvestedAt'
+       *   display name: 'MappingRelation'
        */
-      harvestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotCode'
+       *   display name: 'OntologyVerificationState'
        */
-      lotCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualityGrade'
+       *   display name: 'RepositoryAnchorId'
        */
-      qualityGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StorageLocation'
+       *   display name: 'TargetConceptCode'
        */
-      storageLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalWeightKg'
+       *   display name: 'TargetSchemeCode'
        */
-      totalWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface HarvestLot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HarvestLot';
+    rid: 'ri.Isco6111CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HarvestLot = {
+export const Isco6111CrosswalkEdge = {
   type: 'object',
-  apiName: 'HarvestLot',
+  apiName: 'Isco6111CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HarvestLot',
+    rid: 'ri.Isco6111CrosswalkEdge',
   },
-} satisfies HarvestLot & { internalDoNotUseMetadata: { rid: string } } as HarvestLot;
+} satisfies Isco6111CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6111CrosswalkEdge;
